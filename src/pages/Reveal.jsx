@@ -60,7 +60,7 @@ export default function Reveal({ token }) {
         ) : (
           <div className="relative mt-10">
             <Confetti />
-            <div className="rise rounded-[2rem] bg-white/95 px-8 py-10 text-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)] ring-1 ring-white/40">
+            <div className="rise rounded-[2rem] bg-white px-8 py-10 text-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)] ring-1 ring-white/40">
               <p className="text-sm font-medium uppercase tracking-[.2em] text-muted">You're the Secret Santa for</p>
               <p className="mt-4 break-words text-5xl font-bold tracking-tight text-santa sm:text-6xl">{data.r}</p>
               <div className="mt-6 text-3xl">🎄</div>

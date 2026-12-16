@@ -259,7 +259,7 @@ function Shell({ children }) {
 
 function Card({ children, className = '', style }) {
   return (
-    <section style={style} className={`rounded-3xl bg-white/95 p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/40 backdrop-blur-xl sm:p-8 ${className}`}>
+    <section style={style} className={`rounded-3xl bg-white p-6 shadow-[0_20px_60px_-20px_rgba(0,0,0,.6)] ring-1 ring-white/40 backdrop-blur-xl sm:p-8 ${className}`}>
       {children}
     </section>
   )
