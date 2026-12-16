@@ -1,15 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { nextQuote } from '../lib/quotes.js'
 import { decodeAssignment } from '../lib/santa.js'
+import Scene from '../components/Scene.jsx'
 import Snow from '../components/Snow.jsx'
-import Lights from '../components/Lights.jsx'
+import Bells from '../components/Bells.jsx'
 import GiftBox from '../components/GiftBox.jsx'
 import Confetti from '../components/Confetti.jsx'
-
-function formatDate(iso) {
-  if (!iso) return ''
-  const d = new Date(`${iso}T00:00:00`)
-  return isNaN(d) ? iso : d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'long' })
-}
 
 export default function Reveal({ token }) {
   const data = decodeAssignment(token)
@@ -20,8 +16,8 @@ export default function Reveal({ token }) {
       <Night>
         <div className="rise text-center text-white">
           <div className="text-6xl">🦌</div>
-          <h1 className="mt-5 text-3xl font-semibold tracking-tight">This link looks broken.</h1>
-          <p className="mt-3 text-white/70">Ask your organizer to send it again — make sure the whole link was copied.</p>
+          <h1 className="mt-5 font-serif text-4xl italic">Oh, deer.</h1>
+          <p className="mt-3 text-white/70">This link looks broken. Ask your organizer to send it again.</p>
         </div>
       </Night>
     )
@@ -37,42 +33,66 @@ export default function Reveal({ token }) {
   return (
     <Night>
       <div className="w-full max-w-md text-center text-white">
-        {data.e && <p className="rise text-sm font-medium uppercase tracking-[.2em] text-gold">{data.e}</p>}
-        <h1 className="rise mt-3 text-4xl font-semibold tracking-tight sm:text-5xl" style={{ animationDelay: '.08s' }}>
-          Ho ho ho, {data.g}!
-        </h1>
+        {data.e && (
+          <p className="rise text-[11px] font-semibold uppercase tracking-[.35em] text-gold/90">
+            ✦ &nbsp;{data.e}&nbsp; ✦
+          </p>
+        )}
 
         {stage !== 'open' ? (
           <>
-            <p className="rise mt-3 text-lg text-white/70" style={{ animationDelay: '.16s' }}>
-              Santa has a secret for you. Tap the gift to find out who you're gifting.
+            <h1 className="rise mt-5 font-serif text-5xl leading-[1.05] sm:text-6xl" style={{ animationDelay: '.08s' }}>
+              Hello, <span className="gold-text italic">{data.g}</span>
+            </h1>
+            <p className="rise mx-auto mt-4 max-w-xs text-[17px] leading-relaxed text-white/70" style={{ animationDelay: '.16s' }}>
+              Santa left something under the tree with your name on it.
             </p>
+
             <button
               onClick={open}
               aria-label="Open your gift"
-              className={`rise mx-auto mt-10 block cursor-pointer outline-none transition-transform hover:scale-105 focus-visible:scale-105 ${stage === 'closed' ? 'wiggle' : ''}`}
+              className="rise group relative mx-auto mt-10 block cursor-pointer outline-none"
               style={{ animationDelay: '.24s' }}
             >
-              <GiftBox opening={stage === 'opening'} />
+              <span className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,120,.35),transparent_65%)] blur-xl" />
+              <span className={`relative block transition-transform duration-300 group-hover:scale-105 group-active:scale-95 ${stage === 'closed' ? 'float' : ''}`}>
+                <span className={`block ${stage === 'closed' ? 'wiggle' : ''}`}>
+                  <GiftBox opening={stage === 'opening'} />
+                </span>
+              </span>
+              <span className="mx-auto -mt-3 block h-3 w-36 rounded-[50%] bg-black/40 blur-md" />
             </button>
-            <p className="mt-6 text-sm text-white/50">Make sure nobody is looking over your shoulder 👀</p>
+
+            <div className="rise mt-8" style={{ animationDelay: '.32s' }}>
+              <span className="relative inline-flex">
+                <span className="ping-soft absolute inset-0 rounded-full ring-1 ring-gold/60" />
+                <span className="relative rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium tracking-wide text-white ring-1 ring-white/20 backdrop-blur-md">
+                  Tap the gift to unwrap
+                </span>
+              </span>
+            </div>
           </>
         ) : (
-          <div className="relative mt-10">
+          <div className="relative mt-6">
             <Confetti />
-            <div className="rise rounded-[2rem] bg-white px-8 py-10 text-ink shadow-[0_30px_80px_-20px_rgba(0,0,0,.7)] ring-1 ring-white/40">
-              <p className="text-sm font-medium uppercase tracking-[.2em] text-muted">You're the Secret Santa for</p>
-              <p className="mt-4 break-words text-5xl font-bold tracking-tight text-santa sm:text-6xl">{data.r}</p>
-              <div className="mt-6 text-3xl">🎄</div>
-              {(data.b || data.d) && (
-                <div className="mt-6 flex flex-wrap justify-center gap-2">
-                  {data.b && <Chip icon="💰" label="Budget" value={data.b} />}
-                  {data.d && <Chip icon="📅" label="Exchange" value={formatDate(data.d)} />}
-                </div>
-              )}
+            <div className="rise relative overflow-hidden rounded-[2.25rem] bg-white/[.07] px-7 pb-8 pt-10 shadow-[0_40px_100px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/15 backdrop-blur-2xl">
+              <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
+
+              <p className="text-[11px] font-semibold uppercase tracking-[.35em] text-white/60">{data.g}, you're gifting</p>
+              <p className="gold-text mt-5 break-words pb-2 font-serif text-6xl italic leading-none sm:text-7xl">{data.r}</p>
+
+              <div className="mx-auto mt-6 flex max-w-[14rem] items-center gap-3 text-gold/80">
+                <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
+                <span className="text-lg">🎄</span>
+                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
+              </div>
+              <p className="mt-4 text-[15px] text-white/70">Find something that makes them smile.</p>
+
+              <Quote />
             </div>
-            <p className="rise mt-8 text-white/70" style={{ animationDelay: '.3s' }}>
-              Shh… keep it a secret. 🤫
+
+            <p className="rise mt-7 text-sm tracking-wide text-white/60" style={{ animationDelay: '.5s' }}>
+              Shh… it's a secret 🤫
             </p>
           </div>
         )}
@@ -83,20 +103,49 @@ export default function Reveal({ token }) {
 
 function Night({ children }) {
   return (
-    <main className="night relative grid min-h-screen place-items-center overflow-hidden px-4 py-24">
-      <Snow count={60} />
-      <Lights />
+    <main className="sky relative grid min-h-[100svh] place-items-center overflow-hidden px-5 pb-[24vh] pt-32 sm:pt-28">
+      <Scene />
+      <Snow count={55} />
+      <Bells side="left" />
+      <Bells side="right" />
       <div className="relative flex w-full justify-center">{children}</div>
     </main>
   )
 }
 
-function Chip({ icon, label, value }) {
+function Quote() {
+  const [quote, setQuote] = useState('')
+  const [loading, setLoading] = useState(true)
+
+  async function refresh() {
+    setLoading(true)
+    setQuote(await nextQuote())
+    setLoading(false)
+  }
+
+  useEffect(() => {
+    refresh()
+  }, [])
+
   return (
-    <span className="flex items-center gap-2 rounded-full bg-canvas px-4 py-2 text-sm">
-      <span>{icon}</span>
-      <span className="text-muted">{label}</span>
-      <span className="font-semibold">{value}</span>
-    </span>
+    <figure className="rise mt-8 rounded-2xl bg-black/20 px-5 py-4 text-left ring-1 ring-white/10" style={{ animationDelay: '.35s' }}>
+      <div className="flex items-center justify-between">
+        <span className="text-[11px] font-semibold uppercase tracking-[.25em] text-gold/90">Holiday giggle</span>
+        <button
+          onClick={refresh}
+          disabled={loading}
+          aria-label="Show another joke"
+          className="-mr-2 grid h-8 w-8 place-items-center rounded-full text-white/60 transition hover:bg-white/10 hover:text-white disabled:opacity-40"
+        >
+          <svg viewBox="0 0 24 24" className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+        </button>
+      </div>
+      <blockquote className={`mt-1.5 min-h-[3rem] font-serif text-[17px] italic leading-relaxed text-white/90 transition-opacity ${loading ? 'opacity-40' : ''}`}>
+        {quote || 'Warming up the sleigh…'}
+      </blockquote>
+    </figure>
   )
 }

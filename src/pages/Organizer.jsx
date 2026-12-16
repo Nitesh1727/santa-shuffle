@@ -16,8 +16,6 @@ function load() {
 export default function Organizer() {
   const saved = load()
   const [event, setEvent] = useState(saved.event ?? '')
-  const [budget, setBudget] = useState(saved.budget ?? '')
-  const [date, setDate] = useState(saved.date ?? '')
   const [names, setNames] = useState(saved.names ?? [])
   const [links, setLinks] = useState(saved.links ?? null)
   const [draft, setDraft] = useState('')
@@ -26,11 +24,11 @@ export default function Organizer() {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ event, budget, date, names, links }))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ event, names, links }))
     } catch {
       /* storage unavailable — the page still works, it just won't remember */
     }
-  }, [event, budget, date, names, links])
+  }, [event, names, links])
 
   function addNames(text) {
     // Accept one name, or a pasted list separated by commas / new lines.
@@ -54,7 +52,7 @@ export default function Organizer() {
   }
 
   function shuffle() {
-    const meta = { e: event.trim(), b: budget.trim(), d: date }
+    const meta = { e: event.trim() }
     const pairs = drawNames(names)
     setLinks(
       pairs.map(({ giver, receiver }) => ({
@@ -89,16 +87,10 @@ export default function Organizer() {
       </header>
 
       <Card className="rise mt-10" style={{ animationDelay: '.08s' }}>
-        <SectionTitle step="1" title="The details" />
-        <div className="mt-5 grid gap-3 sm:grid-cols-3">
-          <Field label="Event name" className="sm:col-span-3">
+        <SectionTitle step="1" title="Name your event" />
+        <div className="mt-5">
+          <Field label="Event name">
             <input value={event} onChange={(e) => setEvent(e.target.value)} placeholder="Office Secret Santa 2026" className={inputCls} />
-          </Field>
-          <Field label="Budget" className="sm:col-span-2">
-            <input value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="₹1,000" className={inputCls} />
-          </Field>
-          <Field label="Exchange date">
-            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className={inputCls} />
           </Field>
         </div>
       </Card>

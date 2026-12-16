@@ -6,6 +6,7 @@
   --color-muted: #6e6e73;
   --color-canvas: #f6f1e9;
   --color-gold: #e6b93a;
+  --font-serif: "Fraunces", "New York", Georgia, serif;
   --color-santa: #d70015;
   --color-pine: #0b7a4b;
 }
@@ -75,4 +76,62 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .bulb { animation: none; }
+}
+
+/* ---------- Reveal page: winter night scene ---------- */
+.sky {
+  background:
+    radial-gradient(700px 420px at 78% 14%, rgba(255, 236, 190, .16), transparent 60%),
+    radial-gradient(900px 500px at 10% 30%, rgba(52, 199, 140, .14), transparent 60%),
+    linear-gradient(180deg, #050b1a 0%, #0a1a33 38%, #0d2c3a 70%, #103a33 100%);
+}
+
+@keyframes star { 0%,100% { opacity: .9 } 50% { opacity: .2 } }
+.star { animation: star ease-in-out infinite; }
+
+@keyframes sleigh {
+  0%   { transform: translate(110vw, 18vh) rotate(-6deg); }
+  100% { transform: translate(-30vw, 4vh) rotate(-6deg); }
+}
+.sleigh { animation: sleigh 26s linear infinite; animation-delay: 2s; }
+
+@keyframes swing { 0%,100% { transform: rotate(-4deg) } 50% { transform: rotate(4deg) } }
+.swing { animation: swing 5s ease-in-out infinite; transform-origin: top center; }
+
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+.float { animation: float 4s ease-in-out infinite; }
+
+@keyframes ping-soft { 0% { transform: scale(1); opacity: .6 } 100% { transform: scale(1.6); opacity: 0 } }
+.ping-soft { animation: ping-soft 2s cubic-bezier(0,0,.2,1) infinite; }
+
+.gold-text {
+  background: linear-gradient(180deg, #fff6d8 0%, #f3d27a 45%, #c99a2e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star, .sleigh, .swing, .float, .ping-soft { animation: none; }
+}
+
+/* Gifts, bells & candy canes drifting up through the sky */
+@keyframes drift-up {
+  0%   { transform: translate3d(0, 0, 0) rotate(var(--rot0)); opacity: 0; }
+  10%  { opacity: var(--op); }
+  50%  { transform: translate3d(var(--sway), -60vh, 0) rotate(var(--rot1)); }
+  90%  { opacity: var(--op); }
+  100% { transform: translate3d(calc(var(--sway) * -0.5), -125vh, 0) rotate(var(--rot0)); opacity: 0; }
+}
+.drifter { animation: drift-up linear infinite; will-change: transform; }
+
+@keyframes jingle {
+  0%, 60%, 100% { transform: rotate(0); }
+  65% { transform: rotate(14deg); } 72% { transform: rotate(-12deg); }
+  79% { transform: rotate(8deg); }  86% { transform: rotate(-5deg); }
+}
+.jingle { animation: jingle 4s ease-in-out infinite; transform-origin: top center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drifter, .jingle { animation: none; }
 }
