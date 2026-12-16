@@ -135,3 +135,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .drifter, .jingle { animation: none; }
 }
+
+/* ---------- Mobile polish ---------- */
+html { background: #072a1f; -webkit-text-size-adjust: 100%; }
+body { overscroll-behavior-y: none; }
+button, a, input { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Gift box shrinks on short screens (small iPhones, phones in landscape) */
+.gift-svg { width: 13rem; height: 13rem; }
+@media (max-height: 700px) { .gift-svg { width: 10.5rem; height: 10.5rem; } }
+@media (max-height: 500px) { .gift-svg { width: 7.5rem; height: 7.5rem; } }

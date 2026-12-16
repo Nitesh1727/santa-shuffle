@@ -20,14 +20,14 @@ export default function Scene() {
       ))}
 
       {/* moon */}
-      <div className="absolute right-[22%] top-[6%] h-16 w-16 rounded-full bg-[radial-gradient(circle_at_35%_35%,#fffaf0,#f3e3bf_60%,#d9c28e)] shadow-[0_0_80px_30px_rgba(255,236,190,.22)] sm:h-32 sm:w-32" />
+      <div className="absolute right-[22%] top-[6%] h-16 w-16 rounded-full bg-[radial-gradient(circle_at_35%_35%,#fffaf0,#f3e3bf_60%,#d9c28e)] shadow-[0_0_80px_30px_rgba(255,236,190,.22)] sm:h-32 sm:w-32 [@media(max-height:500px)]:h-14 [@media(max-height:500px)]:w-14" />
 
       {/* sleigh crossing the sky */}
       <div className="sleigh absolute left-0 top-0 whitespace-nowrap text-2xl opacity-80 brightness-0 invert-[.85] sm:text-3xl">
         🛷🦌🦌🦌
       </div>
 
-      <Drifters />
+      <Drifters count={typeof window !== 'undefined' && window.innerWidth < 640 ? 9 : 14} />
       <Hills />
     </div>
   )
@@ -94,7 +94,7 @@ function Hills() {
   const far = useMemo(() => Array.from({ length: 22 }, (_, i) => tree(i * 70 + rand(-15, 15), 235 + rand(-8, 8), rand(38, 60))).join(''), [])
   const near = useMemo(() => Array.from({ length: 12 }, (_, i) => tree(i * 130 + rand(-30, 30), 285 + rand(-6, 6), rand(60, 95))).join(''), [])
   return (
-    <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[30vh] min-h-[170px] w-full">
+    <svg viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[30vh] min-h-[130px] [@media(max-height:700px)]:h-[20vh] [@media(max-height:500px)]:h-[16vh] [@media(max-height:500px)]:min-h-[60px] w-full">
       <defs>
         <linearGradient id="snowFar" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="#a9c4d6" />

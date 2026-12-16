@@ -17,7 +17,11 @@ export default function Bells({ side = 'left' }) {
   const pos = side === 'left' ? 'left-3 sm:left-14' : 'right-3 sm:right-14'
   const id = `bell-${side}`
   return (
-    <div aria-hidden className={`pointer-events-none absolute top-0 z-10 ${pos} swing`} style={{ animationDelay: side === 'left' ? '0s' : '-2.5s' }}>
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute top-0 z-10 ${pos} swing`}
+      style={{ animationDelay: side === 'left' ? '0s' : '-2.5s', paddingTop: 'env(safe-area-inset-top)' }}
+    >
       <div className="mx-auto h-8 w-px bg-gradient-to-b from-transparent via-gold/60 to-gold sm:h-20" />
       <div className="jingle" style={{ animationDelay: side === 'left' ? '0s' : '-2s' }}>
         <svg viewBox="0 0 90 70" className="-mt-1 h-12 w-14 drop-shadow-[0_8px_14px_rgba(0,0,0,.45)] sm:h-16 sm:w-20">

@@ -120,7 +120,7 @@ export default function Organizer() {
                 addNames(text)
               }
             }}
-            placeholder="Type a name and press Enter"
+            placeholder="Add a name"
             className={`${inputCls} flex-1`}
           />
           <button type="submit" disabled={!draft.trim()} className="rounded-xl bg-pine px-5 font-medium text-white transition hover:bg-[#086a40] disabled:opacity-30">
@@ -199,18 +199,22 @@ function Links({ links, event, onReset }) {
       <Card className="rise mt-10 p-2 sm:p-2" style={{ animationDelay: '.1s' }}>
         <ul className="divide-y divide-black/5">
           {links.map((l) => (
-            <li key={l.giver} className="flex items-center gap-3 px-4 py-3.5">
+            <li key={l.giver} className="flex items-center gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-3.5">
               <Avatar name={l.giver} />
               <span className="min-w-0 flex-1 truncate text-[17px] font-medium">{l.giver}</span>
               <button
                 onClick={() => share(l)}
-                className="hidden rounded-full px-3 py-1.5 text-sm font-medium text-pine transition hover:bg-pine/10 sm:block"
+                aria-label={`Share ${l.giver}'s link`}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-pine transition hover:bg-pine/10 active:bg-pine/15 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
               >
-                {canShare ? 'Share' : 'WhatsApp'}
+                <svg viewBox="0 0 24 24" className="h-5 w-5 sm:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+                </svg>
+                <span className="hidden text-sm font-medium sm:inline">{canShare ? 'Share' : 'WhatsApp'}</span>
               </button>
               <button
                 onClick={() => copy(l)}
-                className={`w-28 rounded-full py-1.5 text-sm font-medium transition ${
+                className={`w-24 shrink-0 rounded-full py-2 text-sm font-medium transition sm:w-28 sm:py-1.5 ${
                   copied === l.giver ? 'bg-pine text-white' : 'bg-canvas text-ink hover:bg-black/10'
                 }`}
               >
@@ -240,7 +244,10 @@ const inputCls =
 
 function Shell({ children }) {
   return (
-    <main className="night relative min-h-screen overflow-hidden px-4 pb-24 pt-20 sm:pt-24">
+    <main
+      className="night relative min-h-[100svh] overflow-hidden px-4 pb-24 pt-20 sm:pt-24"
+      style={{ paddingTop: 'max(5rem, calc(env(safe-area-inset-top) + 4rem))', paddingBottom: 'max(6rem, env(safe-area-inset-bottom))' }}
+    >
       <Snow />
       <Lights />
       <div className="relative mx-auto max-w-xl">{children}</div>

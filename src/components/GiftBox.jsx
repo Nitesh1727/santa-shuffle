@@ -1,6 +1,6 @@
 export default function GiftBox({ opening }) {
   return (
-    <svg viewBox="0 0 200 200" className="h-52 w-52 drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]">
+    <svg viewBox="0 0 200 200" className="gift-svg drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)]">
       <defs>
         <linearGradient id="box" x1="0" x2="0" y1="0" y2="1">
           <stop offset="0" stopColor="#ff3b4a" />
