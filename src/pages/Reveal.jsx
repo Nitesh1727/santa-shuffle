@@ -6,6 +6,8 @@ import Snow from '../components/Snow.jsx'
 import Bells from '../components/Bells.jsx'
 import ScratchCard from '../components/ScratchCard.jsx'
 import Confetti from '../components/Confetti.jsx'
+import Playground from '../components/Playground.jsx'
+import { sparkle } from '../lib/sparkle.js'
 
 /* Font size that keeps the longest word on one line inside the card:
    shrinks with screen width and with how long the name is. */
@@ -47,7 +49,7 @@ export default function Reveal({ token }) {
 
   return (
     <Night>
-      <div className="w-full min-w-0 max-w-md text-center text-white">
+      <div className="pointer-events-auto w-full min-w-0 max-w-md text-center text-white">
         {data.e && (
           <p className="rise text-[10px] font-semibold uppercase tracking-[.22em] text-gold/90 sm:text-[11px] sm:tracking-[.35em]">
             ✦ &nbsp;{data.e}&nbsp; ✦
@@ -64,6 +66,7 @@ export default function Reveal({ token }) {
         <div className="relative mt-7 [@media(max-height:700px)]:mt-5">
           {revealed && <Confetti />}
           <div
+            data-solid
             className="rise relative rounded-[2rem] bg-white/[.07] p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/15 backdrop-blur-2xl sm:rounded-[2.25rem] sm:p-4"
             style={{ animationDelay: '.24s' }}
           >
@@ -125,12 +128,18 @@ function Night({ children }) {
     <main
       className="sky relative grid min-h-[100svh] place-items-center overflow-hidden px-4 pb-[max(22vh,8rem)] [@media(max-height:700px)]:pb-[18vh] pt-32 sm:px-5 sm:pt-28 [@media(max-height:500px)]:pb-8 [@media(max-height:500px)]:pt-6"
       style={{ paddingLeft: 'max(1rem, env(safe-area-inset-left))', paddingRight: 'max(1rem, env(safe-area-inset-right))' }}
+      onPointerDown={(e) => {
+        // tap anywhere in the sky for a burst of stars
+        if (e.target.closest('button, a, input, canvas, [data-solid]')) return
+        sparkle(e.clientX, e.clientY)
+      }}
     >
       <Scene />
       <Snow count={small ? 30 : 55} />
       <Bells side="left" />
       <Bells side="right" />
-      <div className="relative flex w-full min-w-0 justify-center">{children}</div>
+      <Playground />
+      <div className="pointer-events-none relative z-10 flex w-full min-w-0 justify-center">{children}</div>
     </main>
   )
 }

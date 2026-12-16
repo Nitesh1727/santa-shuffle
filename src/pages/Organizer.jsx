@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { drawNames, encodeAssignment, linkFor } from '../lib/santa.js'
 import Snow from '../components/Snow.jsx'
 import Lights from '../components/Lights.jsx'
+import { sparkle } from '../lib/sparkle.js'
 
 const STORAGE_KEY = 'santa-shuffle:v1'
 const EMAIL_RE = /[^\s<>,;()"']+@[^\s<>,;()"']+\.[a-z]{2,}/i
@@ -402,6 +403,10 @@ function Shell({ children }) {
     <main
       className="night relative min-h-[100svh] overflow-hidden px-4 pb-24 pt-20 sm:pt-24"
       style={{ paddingTop: 'max(5rem, calc(env(safe-area-inset-top) + 4rem))', paddingBottom: 'max(6rem, env(safe-area-inset-bottom))' }}
+      onPointerDown={(e) => {
+        if (e.target.closest('button, a, input, section')) return
+        sparkle(e.clientX, e.clientY, { count: 10, spread: 70 })
+      }}
     >
       <Snow />
       <Lights />
