@@ -4,7 +4,7 @@ import { decodeAssignment } from '../lib/santa.js'
 import Scene from '../components/Scene.jsx'
 import Snow from '../components/Snow.jsx'
 import Bells from '../components/Bells.jsx'
-import GiftBox from '../components/GiftBox.jsx'
+import ScratchCard from '../components/ScratchCard.jsx'
 import Confetti from '../components/Confetti.jsx'
 
 /* Font size that keeps the longest word on one line inside the card:
@@ -31,7 +31,7 @@ function useThemeColor(color) {
 
 export default function Reveal({ token }) {
   const data = decodeAssignment(token)
-  const [stage, setStage] = useState('closed') // closed → opening → open
+  const [revealed, setRevealed] = useState(false)
 
   if (!data?.g || !data?.r) {
     return (
@@ -45,13 +45,6 @@ export default function Reveal({ token }) {
     )
   }
 
-  function open() {
-    if (stage !== 'closed') return
-    setStage('opening')
-    navigator.vibrate?.(40)
-    setTimeout(() => setStage('open'), 700)
-  }
-
   return (
     <Night>
       <div className="w-full min-w-0 max-w-md text-center text-white">
@@ -61,65 +54,65 @@ export default function Reveal({ token }) {
           </p>
         )}
 
-        {stage !== 'open' ? (
-          <>
-            <h1 className="rise mt-5 break-words font-serif leading-[1.05]" style={{ animationDelay: '.08s', fontSize: fitSize(`Hello, ${data.g}`, 3.25, 2) }}>
-              Hello, <span className="gold-text italic">{data.g}</span>
-            </h1>
-            <p className="rise mx-auto mt-4 max-w-xs text-[17px] leading-relaxed text-white/70" style={{ animationDelay: '.16s' }}>
-              Santa left something under the tree with your name on it.
+        <h1 className="rise mt-4 break-words font-serif leading-[1.05]" style={{ animationDelay: '.08s', fontSize: fitSize(`Hello, ${data.g}`, 3.25, 2) }}>
+          Hello, <span className="gold-text italic">{data.g}</span>
+        </h1>
+        <p className="rise mx-auto mt-3 max-w-xs text-[16px] leading-relaxed text-white/70 sm:text-[17px]" style={{ animationDelay: '.16s' }}>
+          {revealed ? 'Ho ho ho — there it is!' : 'Scratch the golden ticket to find out who you’re gifting.'}
+        </p>
+
+        <div className="relative mt-7 [@media(max-height:700px)]:mt-5">
+          {revealed && <Confetti />}
+          <div
+            className="rise relative rounded-[2rem] bg-white/[.07] p-3 shadow-[0_40px_100px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/15 backdrop-blur-2xl sm:rounded-[2.25rem] sm:p-4"
+            style={{ animationDelay: '.24s' }}
+          >
+            <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
+
+            <p className="break-words px-2 pb-3 pt-3 text-[10px] font-semibold uppercase tracking-[.25em] text-white/60 sm:text-[11px] sm:tracking-[.35em]">
+              {data.g}, you're gifting
             </p>
 
-            <button
-              onClick={open}
-              aria-label="Open your gift"
-              className="rise group relative mx-auto mt-8 block cursor-pointer outline-none [@media(max-height:700px)]:mt-4 [@media(max-height:500px)]:mt-1"
-              style={{ animationDelay: '.24s' }}
-            >
-              <span className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,214,120,.35),transparent_65%)] blur-xl" />
-              <span className={`relative block transition-transform duration-300 group-hover:scale-105 group-active:scale-95 ${stage === 'closed' ? 'float' : ''}`}>
-                <span className={`block ${stage === 'closed' ? 'wiggle' : ''}`}>
-                  <GiftBox opening={stage === 'opening'} />
-                </span>
-              </span>
-              <span className="mx-auto -mt-3 block h-3 w-36 rounded-[50%] bg-black/40 blur-md" />
-            </button>
-
-            <div className="rise mt-8 [@media(max-height:700px)]:mt-2" style={{ animationDelay: '.32s' }}>
-              <span className="relative inline-flex">
-                <span className="ping-soft absolute inset-0 rounded-full ring-1 ring-gold/60" />
-                <span className="relative rounded-full bg-white/10 px-5 py-2.5 text-sm font-medium tracking-wide text-white ring-1 ring-white/20 backdrop-blur-md">
-                  Tap the gift to unwrap
-                </span>
-              </span>
-            </div>
-          </>
-        ) : (
-          <div className="relative mt-6">
-            <Confetti />
-            <div className="rise relative overflow-hidden rounded-[2rem] bg-white/[.07] px-5 pb-6 pt-8 sm:rounded-[2.25rem] sm:px-7 sm:pb-8 sm:pt-10 shadow-[0_40px_100px_-30px_rgba(0,0,0,.8)] ring-1 ring-white/15 backdrop-blur-2xl">
-              <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent" />
-
-              <p className="break-words text-[10px] font-semibold uppercase tracking-[.25em] text-white/60 sm:text-[11px] sm:tracking-[.35em]">{data.g}, you're gifting</p>
-              <p className="gold-text mt-5 break-words pb-2 font-serif italic leading-[1.05]" style={{ fontSize: fitSize(data.r, 4.5, 1.75) }}>
-                {data.r}
-              </p>
-
-              <div className="mx-auto mt-6 flex max-w-[14rem] items-center gap-3 text-gold/80">
-                <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
-                <span className="text-lg">🎄</span>
-                <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
+            <ScratchCard revealed={revealed} onReveal={() => setRevealed(true)}>
+              <div className="flex min-h-[9.5rem] items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(255,214,120,.14),rgba(0,0,0,.25))] px-4 py-6 ring-1 ring-inset ring-white/10 sm:min-h-[10.5rem]">
+                <p className="gold-text break-words pb-1 font-serif italic leading-[1.05]" style={{ fontSize: fitSize(data.r, 4.25, 1.75) }}>
+                  {data.r}
+                </p>
               </div>
-              <p className="mt-4 text-[15px] text-white/70">Find something that makes them smile.</p>
+            </ScratchCard>
 
-              <Quote />
-            </div>
+            {revealed ? (
+              <div className="rise px-2 pb-3 sm:px-3" style={{ animationDelay: '.2s' }}>
+                <div className="mx-auto mt-6 flex max-w-[14rem] items-center gap-3 text-gold/80">
+                  <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/50" />
+                  <span className="text-lg">🎄</span>
+                  <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/50" />
+                </div>
+                <p className="mt-4 text-[15px] text-white/70">Find something that makes them smile.</p>
+                <Quote />
+              </div>
+            ) : (
+              <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 text-[13px]">
+                <span className="flex items-center gap-2 text-white/60">
+                  <span className="relative flex h-2 w-2">
+                    <span className="ping-soft absolute inset-0 rounded-full bg-gold" />
+                    <span className="relative h-2 w-2 rounded-full bg-gold" />
+                  </span>
+                  Rub with your finger
+                </span>
+                <button onClick={() => setRevealed(true)} className="rounded-full px-2 py-1 font-medium text-white/50 transition hover:text-white">
+                  Reveal instantly
+                </button>
+              </div>
+            )}
+          </div>
 
+          {revealed && (
             <p className="rise mt-7 text-sm tracking-wide text-white/60" style={{ animationDelay: '.5s' }}>
               Shh… it's a secret 🤫
             </p>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </Night>
   )

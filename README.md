@@ -4,14 +4,16 @@ A tiny, front-end-only Secret Santa app for the office. No server, no logins, no
 
 ## How it works
 
-1. The organizer opens the site, adds the event details (name, budget, date) and everyone's names.
+1. The organizer opens the site, names the event and adds everyone (name + email; a whole list can be pasted at once).
 2. **Shuffle & create links** draws names so that everyone gives exactly one gift and nobody gets themselves.
-3. The organizer sends each person **their own link** (Copy link / Share / WhatsApp).
-4. Each person opens their link, taps the gift 🎁 and sees who they're buying for.
+   Every possible gift chain is equally likely (Fisher–Yates shuffle with the browser's crypto RNG).
+3. Next to each person, **Send** opens Gmail, Outlook or the Mail app with the email already written — the
+   organizer just presses send. Share / copy buttons cover WhatsApp and Slack. Sent people get a ✓.
+4. Each person opens their link and scratches a golden ticket to see who they're buying for.
 
-The assignment is packed into each person's link (scrambled so the name isn't readable in the URL),
-so the organizer doesn't learn the pairings unless they open someone else's link. Links are also
-remembered in the organizer's browser so they can be copied again later.
+The assignment is packed into each person's link (scrambled so the name isn't readable in the URL), so there
+is no server or database, and the organizer doesn't learn the pairings unless they open someone else's link.
+Everything the organizer enters is remembered in their browser.
 
 ## Develop
 
