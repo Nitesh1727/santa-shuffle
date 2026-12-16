@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-canvas: #f6f1e9;
+  --color-gold: #e6b93a;
+  --color-santa: #d70015;
+  --color-pine: #0b7a4b;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+}
+
+@keyframes fall {
+  0%   { transform: translate3d(0, -10vh, 0); }
+  100% { transform: translate3d(var(--drift), 110vh, 0); }
+}
+.flake { animation: fall linear infinite; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(.98); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+.rise { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes wiggle {
+  0%,100% { transform: rotate(0); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-2deg); }
+  80% { transform: rotate(2deg); }
+}
+.wiggle { animation: wiggle 1.6s ease-in-out infinite; animation-delay: 1s; }
+
+@keyframes lid-off {
+  to { transform: translateY(-140px) rotate(-18deg); opacity: 0; }
+}
+.lid-off { animation: lid-off .6s cubic-bezier(.5,0,.3,1) forwards; }
+
+@keyframes box-out {
+  to { transform: translateY(40px) scale(.9); opacity: 0; }
+}
+.box-out { animation: box-out .5s .25s ease-in forwards; }
+
+@keyframes confetti {
+  0%   { transform: translate(0,0) rotate(0); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; }
+}
+.confetti { animation: confetti 1.4s cubic-bezier(.1,.7,.3,1) forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  .flake, .wiggle { animation: none; }
+}
+
+/* ---------- Christmas night backdrop ---------- */
+.night {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(255, 214, 120, .18), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(215, 0, 21, .22), transparent 60%),
+    linear-gradient(180deg, #0c3b2c 0%, #072a1f 55%, #041a13 100%);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+  50% { opacity: .35; filter: none; }
+}
+.bulb { animation: twinkle 1.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb { animation: none; }
+}

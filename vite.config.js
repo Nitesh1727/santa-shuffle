@@ -1,0 +1,9 @@
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+// base './' lets the build work on GitHub Pages, Netlify or Vercel unchanged.
+export default defineConfig({
+  base: './',
+  plugins: [react(), tailwindcss()],
+})
