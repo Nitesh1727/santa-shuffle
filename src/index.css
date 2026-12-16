@@ -145,3 +145,12 @@ button, a, input { -webkit-tap-highlight-color: transparent; touch-action: manip
 .gift-svg { width: 13rem; height: 13rem; }
 @media (max-height: 700px) { .gift-svg { width: 10.5rem; height: 10.5rem; } }
 @media (max-height: 500px) { .gift-svg { width: 7.5rem; height: 7.5rem; } }
+
+/* Storybook: deep red velvet with warm gold light */
+.velvet {
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(255, 214, 120, .22), transparent 60%),
+    radial-gradient(700px 600px at 0% 100%, rgba(11, 122, 75, .28), transparent 60%),
+    radial-gradient(700px 600px at 100% 80%, rgba(255, 59, 74, .18), transparent 60%),
+    linear-gradient(170deg, #5a0d18 0%, #3a0710 45%, #1c0408 100%);
+}

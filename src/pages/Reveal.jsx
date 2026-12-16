@@ -7,6 +7,7 @@ import Bells from '../components/Bells.jsx'
 import ScratchCard from '../components/ScratchCard.jsx'
 import Confetti from '../components/Confetti.jsx'
 import Playground from '../components/Playground.jsx'
+import StoryReader, { StoryButton } from '../components/StoryReader.jsx'
 import { sparkle } from '../lib/sparkle.js'
 
 /* Font size that keeps the longest word on one line inside the card:
@@ -34,6 +35,7 @@ function useThemeColor(color) {
 export default function Reveal({ token }) {
   const data = decodeAssignment(token)
   const [revealed, setRevealed] = useState(false)
+  const [story, setStory] = useState(false)
 
   if (!data?.g || !data?.r) {
     return (
@@ -49,6 +51,8 @@ export default function Reveal({ token }) {
 
   return (
     <Night>
+      <StoryButton onClick={() => setStory(true)} />
+      {story && <StoryReader onClose={() => setStory(false)} />}
       <div className="pointer-events-auto w-full min-w-0 max-w-md text-center text-white">
         {data.e && (
           <p className="rise text-[10px] font-semibold uppercase tracking-[.22em] text-gold/90 sm:text-[11px] sm:tracking-[.35em]">
